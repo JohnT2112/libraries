@@ -13,7 +13,9 @@ public class Main {
             System.out.println("3. Search Book");
             System.out.println("4. Borrow Book");
             System.out.println("5. Return Book");
-            System.out.println("6. Exit");
+            System.out.println("6. data get USING GET Method ");
+            System.out.println("7. data get USING GET Method ");
+            System.out.println("8. Exit");
             System.out.print("Choose an option: ");
 
             int choice = scanner.nextInt();
@@ -66,6 +68,13 @@ public class Main {
                     break;
 
                 case 6:
+                    ApiClient.sendGetRequest();
+                    break;
+                case 7:
+
+                    App.sendPostRequest();
+                    break;
+                case 8:
                     System.out.println("Saving and exiting...");
                     library.saveBooksToFile();
                     scanner.close();
