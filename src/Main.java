@@ -1,10 +1,13 @@
+import org.json.JSONObject;
+
 import java.util.Scanner;
 
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
         Library library = new Library();
+        String apiUrl = "https://jsonplaceholder.typicode.com/posts";
 
         while (true) {
             System.out.println("\n--- Library Menu ---");
@@ -14,8 +17,10 @@ public class Main {
             System.out.println("4. Borrow Book");
             System.out.println("5. Return Book");
             System.out.println("6. data get USING GET Method ");
-            System.out.println("7. data get USING GET Method ");
+            System.out.println("7. data get USING POST Method ");
             System.out.println("8. Exit");
+            System.out.println("9. data get using PUT method");
+            System.out.println("10. data get using delete method");
             System.out.print("Choose an option: ");
 
             int choice = scanner.nextInt();
@@ -68,12 +73,24 @@ public class Main {
                     break;
 
                 case 6:
-                    ApiClient.sendGetRequest();
+                    String getResponse = ApiClient.getRequest(apiUrl);
+                    System.out.println("GET Response:\n" + getResponse);
                     break;
                 case 7:
-
-                    App.sendPostRequest();
+                    JSONObject postJson = ApiClient.loadJsonFromFile("data.json");
+                    String postResponse = ApiClient.postRequest(apiUrl, postJson);
+                    System.out.println("POST Response:\n" + postResponse);
                     break;
+                case 9:
+                    JSONObject putJson = ApiClient.loadJsonFromFile("data.json");
+                    String putResponse = ApiClient.putRequest(apiUrl + "/1", putJson);
+                    System.out.println("PUT Response:\n" + putResponse);
+                    break;
+                case 10:
+                    String deleteResponse = ApiClient.deleteRequest(apiUrl + "/1");
+                    System.out.println("DELETE Response:\n" + deleteResponse);
+                    break;
+
                 case 8:
                     System.out.println("Saving and exiting...");
                     library.saveBooksToFile();
